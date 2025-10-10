@@ -313,7 +313,7 @@ tool3.Equipped:Connect(function()
     getgenv().jumping = nil
     getgenv().moving = nil
     theme:Stop()
-       getgenv().Animator6D(97551864666610, 1, true)
+       getgenv().Animator6D(116966253580713, 1, true)
 -- Music
 Music3.Parent = Character
 Music3.SoundId = getcustomasset("Epik Musics/squid.mp3")
