@@ -1,0 +1,346 @@
+-- gObl00x Notification
+game:GetService("StarterGui"):SetCore("SendNotification", { 
+    Title = "gOb scripts",
+    Text = "LOL Time to Exploit!",
+    Icon = "rbxassetid://126389658690593",
+    Duration = 15
+})
+-- MusicFolder
+if makefolder and not isfolder("Epik Musics") then
+    makefolder("Epik Musics")
+end
+-- THEME
+if not isfile("Epik Musics/Friday Theme.mp3") then
+       writefile("Epik Musics/Friday Theme.mp3", game:HttpGet("https://github.com/gObl00x/Epik-Musics/raw/refs/heads/main/Friday%20Theme.mp3"))
+end
+--//==============================================================================================//--
+--||		EPIK R6 DANCEZZZ CREATED BY gObl00x // NEW ANIMATOR6D
+--|| Ya sorry, I'll not make all these animations or the ones from the previous version to CFrames
+--\\===========================================================================================//--
+
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+local Character = Player.Character or Player.CharacterAdded:Wait()
+local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+local Backpack = Player.Backpack
+local RootPart = Character:WaitForChild("HumanoidRootPart")
+local Mouse = Player:GetMouse()
+local SS = game:GetService("SoundService")
+local IsDancing = false
+local currentAnim = nil
+IT = Instance.new
+V3 = Vector3.new
+CF = CFrame.new
+RAD = math.rad
+
+----- ANIMATOR 6D --------
+if not getgenv().Animator6D or getgenv().Animator6DStop then
+    getgenv().Animator6DLoadedPro = nil
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/gObl00x/Stuff/refs/heads/main/Animator6D.lua"))()
+end
+--------------------------
+
+--// CAMERA FOLLOWS HEAD (Without changing CameraSubject) \\--
+local RunService = game:GetService('RunService')
+local Head = Character:FindFirstChild("Head")
+
+RunService.RenderStepped:Connect(function(deltaTime: number)
+local function Alpha(n)
+   return math.clamp(n * deltaTime * 60, 0, 1)
+end
+	Humanoid.CameraOffset = Humanoid.CameraOffset:Lerp((RootPart.CFrame * CF(0, 1.5, 0)):PointToObjectSpace(Head.Position),Alpha(0.15))
+end)
+-------------------------------------------------------------
+
+-- // CHANGE DEFAULT ANIMS WITH EPIK ANIMS \\ --
+----------------------------------------------------
+-- // Get animations \\ --
+local animPack = game:GetObjects("rbxassetid://11405076389")[1].R6["Run + Walk + Jump + Fall R6"]
+local AnimFolder = animPack:FindFirstChild("AnimSaves")
+
+local IdleAnim = game:GetObjects("rbxassetid://16600175853")[1].AnimSaves:FindFirstChild("Idle 7")
+local WalkAnim = AnimFolder:FindFirstChild("Walk V4")
+local JumpAnim = AnimFolder:FindFirstChild("Jump V2")
+local SitAnim  = game:GetObjects("rbxassetid://12452064144")[1]["R6 Animation Rig"].AnimSaves:FindFirstChild("SITTING")
+
+-- // Animation Paths \\ --
+local AnimPaths = {
+    Idle = IdleAnim,
+    Walk = WalkAnim,
+    Jump = JumpAnim,
+    Sit  = SitAnim
+}
+----------------------------------------------------
+
+-- // PLAYER Anim Table \\ --
+local PlayerAnims = {
+    Idle = { KFS = AnimPaths.Idle, IsPlaying = false },
+    Walk = { KFS = AnimPaths.Walk, IsPlaying = false },
+    Jump = { KFS = AnimPaths.Jump, IsPlaying = false },
+    Sit  = { KFS = AnimPaths.Sit,  IsPlaying = false },
+}
+----------------------------------------------------
+
+----------------------------------------------------
+
+-- // Play Animations \\ --
+local function playAnim(animName, looped)
+    if currentAnim == animName then return end
+    if getgenv().Animator6DStop then
+        getgenv().Animator6DStop()
+    end
+
+    local anim = PlayerAnims[animName]
+    if anim and anim.KFS then
+        for _, data in pairs(PlayerAnims) do
+            data.IsPlaying = false
+        end
+        anim.IsPlaying = true
+        currentAnim = animName
+        
+          getgenv().Animator6D(anim.KFS, 1, looped)
+    end
+end
+----------------------------------------------------
+
+-- // Detect Anims \\ --
+RunService.RenderStepped:Connect(function(deltaTime)
+	local moving = Humanoid.MoveDirection.Magnitude > 0
+	local jumping = Humanoid.FloorMaterial == Enum.Material.Air
+	local sitting = Humanoid.Sit or (Humanoid:GetState() == Enum.HumanoidStateType.Seated)
+
+	if IsDancing then return end
+
+	if sitting then
+		if not PlayerAnims.Sit.IsPlaying then
+			playAnim("Sit", true)
+		end
+		return
+	end
+
+	if jumping then
+		if not PlayerAnims.Jump.IsPlaying then
+			playAnim("Jump", false)
+		end
+		return
+	end
+
+	if moving then
+		if not PlayerAnims.Walk.IsPlaying then
+			playAnim("Walk", true)
+		end
+	else
+		if not PlayerAnims.Idle.IsPlaying then
+			playAnim("Idle", true)
+		end
+	end
+end)
+----------------------------------------------------
+
+----- GLOBAL CACHE -------
+local EffectFolder = Character:FindFirstChild("EffectFolder")
+if not EffectFolder then
+	EffectFolder = IT("Folder")
+	EffectFolder.Name = "EffectFolder"
+	EffectFolder.Parent = Character
+end
+-- Effects Cache
+mesh = IT("SpecialMesh")
+mesh.MeshId = "rbxassetid://1439035575"
+mesh.TextureId = "rbxassetid://1439035619"
+mesh.Scale = V3(1, 1, 1.5)
+mesh.Offset = V3(0, -0.4, 0)
+mesh.Parent = EffectFolder
+
+-- Music Cache
+local Music1 = IT("Sound", EffectFolder)
+Music1.Name = "Smug"
+local Music2 = IT("Sound", EffectFolder)
+Music2.Name = "Hakari"
+local Music3 = IT("Sound", EffectFolder)
+Music3.Name = "Rat Dance"
+local Music4 = IT("Sound", EffectFolder)
+Music4.Name = "Kazotsky Kick"
+local Music5 = IT("Sound", EffectFolder)
+Music5.Name = "Boppin"
+local Music6 = IT("Sound", EffectFolder)
+Music6.Name = "Moongazer"
+local Music7 = IT("Sound", EffectFolder)
+Music7.Name = "Mannrobics"
+local Music8 = IT("Sound", EffectFolder)
+Music8.Name = "Reanimated"
+local Music9 = IT("Sound", EffectFolder)
+Music9.Name = "Goopie"
+local Music10 = IT("Sound", EffectFolder)
+Music10.Name = "Fresh"
+local Music11 = IT("Sound", EffectFolder)
+Music11.Name = "Sequencia de Vapor"
+local Music12 = IT("Sound", EffectFolder)
+Music12.Name = "Mr.WMD Boombox"
+local Music13 = IT("Sound", EffectFolder)
+Music13.Name = "Take The L"
+local Music14 = IT("Sound", EffectFolder)
+Music14.Name = "Secret"
+local Music15 = IT("Sound", EffectFolder)
+Music15.Name = "Caramelldansen"
+local Music16 = IT("Sound", EffectFolder)
+Music16.Name = "Spooky Month"
+local Music17 = IT("Sound", EffectFolder)
+Music17.Name = "Boogie Down"
+local Music18 = IT("Sound", EffectFolder)
+Music18.Name = "Mio Honda Step"
+local Music19 = IT("Sound", EffectFolder)
+Music19.Name = "Fright Funk"
+--------------------------
+
+-- // PLAY EPIK SOUNDTRACK // --
+local theme = IT("Sound", SS)
+theme.Name = "THEME"
+theme.SoundId = getcustomasset("Epik Musics/Friday Theme.mp3")
+theme.Volume = 0.75
+theme.Looped = true
+theme:Play()
+--------------------------------
+
+--//==============================================================================================//--
+--||		THE FUN STARTS HERE 
+--\\===========================================================================================//--
+
+-- // Smug Tool Dance \\ --
+local tool1 = IT("Tool", Backpack)
+tool1.Name = "Smug"
+tool1.RequiresHandle = false
+--
+if not isfile("Epik Musics/Dancing.mp3") then
+       writefile("Epik Musics/Dancing.mp3", game:HttpGet("https://github.com/gObl00x/Epik-Musics/raw/refs/heads/main/Dancing.mp3"))
+end
+--
+tool1.Equipped:Connect(function()
+    if Character then
+    IsDancing = true
+    getgenv().jumping = nil
+    getgenv().moving = nil
+    theme:Stop()
+    Humanoid.WalkSpeed = 10
+       getgenv().Animator6D(6512463532, 1, true)
+-- Music
+Music1.Parent = Character
+Music1.SoundId = getcustomasset("Epik Musics/Dancing.mp3")
+Music1.Looped = true
+Music1:Play()
+end
+end)
+
+tool1.Unequipped:Connect(function()
+if Music1.Parent == Character and Music1.Playing then
+    IsDancing = false
+    getgenv().Animator6DStop()
+    theme:Play()
+    Humanoid.WalkSpeed = 16
+       Music1:Stop()
+       Music1.Parent = EffectFolder
+    end
+    print("Dance 1 and music stopped")
+end)
+
+-- // Hakari Tool Dance \\ --
+local tool2 = IT("Tool", Backpack)
+tool2.Name = "Hakari"
+tool2.RequiresHandle = false
+--
+if not isfile("Epik Musics/hakari.mp3") then
+       writefile("Epik Musics/hakari.mp3", game:HttpGet("https://github.com/gObl00x/Epik-Musics/raw/refs/heads/main/Hakari.mp3"))
+end
+--
+local CachedEffects = {}
+tool2.Equipped:Connect(function()
+    if Character then
+    IsDancing = true
+    getgenv().jumping = nil
+    getgenv().moving = nil
+    theme:Stop()
+       getgenv().Animator6D(17147170140, 1, true)
+-- Aura
+local EffectModel = game:GetObjects("rbxassetid://17286931410")[1]
+for _, limb in ipairs(Character:GetChildren()) do
+	if limb:IsA("BasePart") then
+for _, obj in ipairs(EffectModel:GetDescendants()) do
+	if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam") then
+		local Aura = obj:Clone()
+		Aura.Parent = limb
+		table.insert(CachedEffects, Aura)
+		   end
+		end
+	end
+end
+EffectModel:Destroy()
+-- Music
+Music2.Parent = Character
+Music2.SoundId = getcustomasset("Epik Musics/Hakari.mp3")
+Music2.Looped = true
+Music2:Play()
+end
+end)
+
+tool2.Unequipped:Connect(function()
+if Music2.Parent == Character and Music2.Playing then
+    IsDancing = false
+    getgenv().Animator6DStop()
+    theme:Play()
+       Music2:Stop()
+       Music2.Parent = EffectFolder
+    end
+    for _, Aura in pairs(CachedEffects) do
+           Aura:Destroy()
+		end
+    local CachedEffects = {}
+    print("Dance 2 and music stopped")
+end)
+
+
+-- // Rat Dance Tool Dance \\ --
+local tool3 = IT("Tool", Backpack)
+tool3.Name = "squid2"
+tool3.RequiresHandle = false
+--
+if not isfile("Epik Musics/squid.mp3") then
+       writefile("Epik Musics/squid.mp3", game:HttpGet("https://github.com/imjustmessingaround418/music-modded/raw/refs/heads/main/Squidward%20Yell%202.mp3"))
+end
+--
+tool3.Equipped:Connect(function()
+    if Character then
+    IsDancing = true
+    getgenv().jumping = nil
+    getgenv().moving = nil
+    theme:Stop()
+       getgenv().Animator6D(97551864666610, 1, true)
+-- Music
+Music3.Parent = Character
+Music3.SoundId = getcustomasset("Epik Musics/squid.mp3")
+Music3.Looped = true
+Music3:Play()
+end
+end)
+
+tool3.Unequipped:Connect(function()
+if Music3.Parent == Character and Music3.Playing then
+    IsDancing = false
+    getgenv().Animator6DStop()
+    theme:Play()
+       Music3:Stop()
+       Music3.Parent = EffectFolder
+    end
+    print("Dance 3 and music stopped")
+end)
+
+
+-- Avoid duplication of music
+Humanoid.Died:Connect(function()
+local Theme = SS:FindFirstChild("THEME")
+local Music = Character:FindFirstChildOfClass("Sound") or EffectFolder:FindFirstChildOfClass("Sound")
+   if Theme and Music then
+      Theme.Parent = Character
+      Music:Stop()
+      Music:Destroy()
+end
+end)
